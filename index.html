@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="gaming" />
+    <link rel="icon" href="./favicon-C8hhhSO2.svg" />
+    <title>Project Eden · 伊甸群岛</title>
+    <script type="module" crossorigin src="./index-Dv3K_2ba.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-Cnfy5kd7.css">
+  </head>
+  <body>
+    <header>
+      <h1>
+        <i data-icon="tree"></i><span>PROJECT<strong>EDEN</strong></span>
+      </h1>
+      <div id="date">
+        <i data-icon="sun"></i><span id="year"></span><span id="season"></span>
+      </div>
+      <nav id="time" aria-label="时间控制">
+        <button id="pause" title="暂停或继续 (空格)" aria-label="暂停或继续">
+          <i data-icon="pause"></i>
+        </button>
+        <button id="step" title="暂停并前进一天 (.)" aria-label="单步">
+          <i data-icon="step"></i>
+        </button>
+        <div class="split"></div>
+        <button data-speed="1">1×</button><button data-speed="2">2×</button
+        ><button data-speed="4">4×</button><button data-speed="8">8×</button>
+      </nav>
+      <nav id="files" aria-label="世界管理">
+        <button id="save" title="保存到本地" aria-label="存档">
+          <i data-icon="save"></i><span>存档</span>
+        </button>
+        <button id="load" title="恢复本地存档" aria-label="读档">
+          <i data-icon="load"></i><span>读档</span>
+        </button>
+        <button id="new" title="创建新世界" aria-label="新世界">
+          <b>+</b><span>新世界</span>
+        </button>
+      </nav>
+    </header>
+    <main id="map">
+      <canvas id="lines"></canvas>
+      <div id="labels"></div>
+      <section id="overview" class="panel">
+        <button class="heading" id="collapse">
+          <i data-icon="globe"></i>世界概览<span>−</span>
+        </button>
+        <div id="totals">
+          <button class="row" id="resident">
+            <i data-icon="people"></i>人口<strong id="pop"></strong>
+          </button>
+          <button class="row" id="settlements">
+            <i data-icon="house"></i>聚落<strong id="townCount"></strong>
+          </button>
+          <div class="row">
+            <i data-icon="fruit"></i>食物<strong id="food"></strong>
+          </div>
+          <div class="row">
+            <i data-icon="wood"></i>木材<strong id="wood"></strong>
+          </div>
+          <button id="economy">
+            <i data-icon="chart"></i>经济统计<span>›</span>
+          </button>
+        </div>
+      </section>
+      <section class="panel" id="history">
+        <button class="heading" id="timeline">
+          <i data-icon="book"></i>世界编年史<span>全部 ›</span>
+        </button>
+        <div id="feed"></div>
+      </section>
+      <nav class="panel" id="layers" aria-label="地图图层">
+        <button class="active" data-layer="normal">
+          <i data-icon="map"></i>地貌
+        </button>
+        <button data-layer="resources"><i data-icon="fruit"></i>资源</button>
+        <button data-layer="routes"><i data-icon="trade"></i>商路</button>
+      </nav>
+      <div id="legend" hidden></div>
+      <div id="corner">
+        <div id="zoom" class="panel">
+          <button id="minus" aria-label="缩小">−</button
+          ><span id="percent">100%</span
+          ><button id="plus" aria-label="放大">+</button
+          ><button id="reset" aria-label="复位" title="复位视角">
+            <i data-icon="target"></i>
+          </button>
+        </div>
+        <div id="radar" class="panel">
+          <div id="miniWrap">
+            <canvas id="mini"></canvas>
+            <div id="viewport"></div>
+          </div>
+          <div class="seed">种子 <span id="seed"></span></div>
+        </div>
+      </div>
+      <aside id="detail" class="panel" hidden>
+        <button class="close" aria-label="关闭">×</button>
+        <div id="content"></div>
+      </aside>
+      <div id="toast" role="status">正在生成群岛…</div>
+    </main>
+    <dialog class="panel" id="dialog">
+      <form id="form">
+        <h2 id="question"></h2>
+        <div id="prompt"></div>
+        <input
+          id="input"
+          maxlength="48"
+          aria-label="世界种子"
+          autocomplete="off"
+        />
+        <footer>
+          <button type="button" id="cancel">取消</button
+          ><button class="active" id="ok">确认</button>
+        </footer>
+      </form>
+    </dialog>
+  </body>
+</html>
